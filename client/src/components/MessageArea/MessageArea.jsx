@@ -101,8 +101,7 @@ function MessageArea({ messages, messageAreaState, hasMore, fetchOlderMessages }
           key={message.id}
           sender={message.sender}
           senderId={message.sender_id}
-          timestamp={message.timestamp}
-          date={message.date}
+          createdAt={message.created_at}
           content={message.content}
           showMetadata={showMetadataFlags[index]}
         />

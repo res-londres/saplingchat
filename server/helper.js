@@ -34,8 +34,6 @@ export function createMessage(row) {
     sender: row.sender,
     sender_id: row.sender_id,
     content: row.content,
-    created_at: row.created_at,
-    timestamp: date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-    date: date.toLocaleDateString([], { day: "2-digit", month: "short", year: "2-digit" }),
+    created_at: row.created_at
   };
 }
