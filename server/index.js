@@ -3,6 +3,12 @@ import { WebSocketServer, WebSocket } from "ws";
 import { createUser, createMessage } from "./helper.js";
 import { createClient } from "@supabase/supabase-js";
 
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE_KEY,
+  { auth: { persistSession: false } }
+);
+
 const PORT = process.env.PORT || 8080;
 const server = createServer((req, res) => {
   if (req.url === "/health") {
