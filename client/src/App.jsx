@@ -14,11 +14,17 @@ function App() {
 
   return (
     <div className="flex h-screen flex-col bg-[#F5FEF9] font-sans text-[#0D160E]">
-      <header className="flex justify-start gap-4 bg-[#32BF84] p-4 font-semibold tracking-widest text-[#F5FEF9]">
+      <header className="flex justify-between bg-[#32BF84] p-4 font-semibold tracking-widest text-[#F5FEF9]">
         <button className="md:hidden" onClick={() => setIsSidebarOpen(true)}>
           <span className="icon-[ph--list-bold] text-3xl"></span>
         </button>
-        <h1 className="text-2xl">SaplingChat</h1>
+        <div className="flex gap-2 items-center">
+          <img className="size-10" src="../public/favicon.png"></img>
+          <h1 className="text-2xl">SaplingChat</h1>
+        </div>
+        <div>
+          <span className="icon-[ph--list-bold] text-3xl text-[#32bf84]"></span>
+        </div>
       </header>
 
       <div className="flex flex-1 overflow-hidden">
