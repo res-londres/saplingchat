@@ -102,7 +102,7 @@ wss.on("connection", (ws) => {
         .from("messages")
         .select("*")
         .order("id", { ascending: false })
-        .limit(20);
+        .limit(PAGE_LENGTH);
 
       if (error) {
         console.log("Error loading messages:", error);
