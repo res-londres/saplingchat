@@ -1,4 +1,13 @@
-function Message({ sender, senderId, timestamp, date, content, showMetadata }) {
+function Message({ sender, senderId, createdAt, content, showMetadata }) {
+  const d = new Date(createdAt);
+  const valid = !Number.isNaN(d.getTime());
+  const timestamp = valid
+    ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    : "";
+  const date = valid
+    ? d.toLocaleDateString([], { day: "2-digit", month: "short", year: "2-digit" })
+    : "";
+
   return (
     <div className="flex flex-col">
       {showMetadata && (

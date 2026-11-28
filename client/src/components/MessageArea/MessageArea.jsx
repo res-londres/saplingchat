@@ -8,6 +8,7 @@ const BOTTOM_THRESHOLD = 8;
 const TOP_THRESHOLD = 8;
 const TEN_MINUTES_MS = 10 * 60 * 1000;
 
+/* ---------- HELPERS START ----------- */
 function toMilliseconds(message) {
   if (message.created_at) {
     const ms = Date.parse(message.created_at);
@@ -38,6 +39,7 @@ function computeShowMetadata(messages) {
 
   return flags;
 }
+/* --------- HELPERS END ---------- */
 
 function MessageArea({ messages, messageAreaState, hasMore, fetchOlderMessages }) {
   const containerRef = useRef(null);
@@ -101,8 +103,7 @@ function MessageArea({ messages, messageAreaState, hasMore, fetchOlderMessages }
           key={message.id}
           sender={message.sender}
           senderId={message.sender_id}
-          timestamp={message.timestamp}
-          date={message.date}
+          createdAt={message.created_at}
           content={message.content}
           showMetadata={showMetadataFlags[index]}
         />
