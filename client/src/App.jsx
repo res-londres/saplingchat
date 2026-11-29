@@ -19,7 +19,7 @@ function App() {
           <span className="icon-[ph--list-bold] text-3xl"></span>
         </button>
         <div className="flex gap-2 items-center">
-          <img className="size-10" src="../public/favicon.png"></img>
+          <img className="size-10" src="/favicon.png"></img>
           <h1 className="text-2xl">SaplingChat</h1>
         </div>
         <div>
