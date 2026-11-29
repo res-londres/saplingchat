@@ -13,7 +13,7 @@ function App() {
   : users;
 
   return (
-    <div className="flex h-screen flex-col bg-[#F5FEF9] font-sans text-[#0D160E]">
+    <div className="flex h-dvh flex-col bg-[#F5FEF9] font-sans text-[#0D160E]">
       <header className="flex justify-between bg-[#32BF84] p-4 font-semibold tracking-widest text-[#F5FEF9]">
         <button className="md:hidden" onClick={() => setIsSidebarOpen(true)}>
           <span className="icon-[ph--list-bold] text-3xl"></span>
