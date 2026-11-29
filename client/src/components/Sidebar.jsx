@@ -6,7 +6,7 @@ function Sidebar({ thisUser, otherUsers, isOpen, onClose, changeUsername }) {
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 flex w-64 transform flex-col border-r border-[#D4D7DD] bg-[#F5FEF9] transition-transform md:static md:translate-x-0 md:border-r ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
+      className={`fixed inset-y-0 left-0 z-40 flex w-64 transform flex-col border-r border-[#D4D7DD] bg-[#F5FEF9] transition-transform md:static md:translate-x-0 md:border-r ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
     >
       <header className="flex justify-between gap-4 bg-[#32BF84] p-4 font-semibold tracking-widest text-[#F5FEF9] md:hidden">
         <h1 className="text-2xl mb-1">Online</h1>
