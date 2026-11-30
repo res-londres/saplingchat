@@ -12,7 +12,7 @@ const PORT = 8080;
 const wss = new WebSocketServer({ port: PORT });
 
 const clients = new Map(); /* ws -> { id, username } */
-const defaultUsernames = ["pickle", "olive", "pear", "fern", "seaweed", "mint", "lime", "sage", "jade"];
+const defaultUsernames = ["pickle", "olive", "pear", "emerald", "fern", "seaweed", "mint", "lime", "sage", "jade", "moss", "matcha", "broccoli", "sprout", "bamboo", "salad", "clover", "pea", "chlorophile", "chlorophobe"];
 
 const PAGE_LENGTH = 20; // TODO: test value only, change later
 
