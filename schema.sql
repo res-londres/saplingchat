@@ -1,6 +1,6 @@
 create table if not exists messages (
   id bigint generated always as identity primary key,
-  sender_uuid uuid default gen_random_uuid(),
+  sender_uuid uuid,
   sender_id text references users(id), -- null for anon messages
   sender text not null,
   content text not null,
