@@ -1,28 +1,10 @@
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-export function generateId(existingIds) {
-  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  const digits  = "0123456789";
-
-  let id;
-  let isUnique = false;
-
-  while (!isUnique) {
-    id = "#"
-      + pick(letters) + pick(letters) + pick(letters)
-      + pick(digits) + pick(digits) + pick(digits);
-
-    if (!existingIds.includes(id)) {
-      isUnique = true;
-    }
-  }
-
-  return id;
-}
-
-export function createUser(existingIds, defaultUsernames) {
+export function createUser(defaultUsernames) {
+  const uuid = crypto.randomUUID();
   return {
-    id: generateId(existingIds),
+    uuid: uuid,
+    id: null,
     username: pick(defaultUsernames),
   }
 }
@@ -31,9 +13,10 @@ export function createMessage(row) {
   const date = new Date(row.created_at);
   return {
     id: row.id,
-    sender: row.sender,
+    sender_uuid: row.sender_uuid,
     sender_id: row.sender_id,
+    sender: row.sender,
     content: row.content,
-    created_at: row.created_at
+    created_at: row.created_at,
   };
 }

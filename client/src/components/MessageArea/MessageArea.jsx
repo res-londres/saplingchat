@@ -22,7 +22,7 @@ function computeShowMetadata(messages) {
 
   messages.forEach((message, index) => {
     const previous = messages[index - 1];
-    const sameSender = Boolean(previous) && previous.sender_id === message.sender_id;
+    const sameSender = Boolean(previous) && previous.sender_uuid === message.sender_uuid;
 
     const time = toMilliseconds(message);
     const withinTenMinutes =
