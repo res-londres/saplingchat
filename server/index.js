@@ -23,7 +23,7 @@ const server = createServer((req, res) => {
 const wss = new WebSocketServer({ server });
 
 const clients = new Map(); /* ws -> { id, username } */
-const defaultUsernames = ["pickle", "olive", "pear", "fern", "seaweed", "mint", "lime", "sage", "jade"];
+const defaultUsernames = ["pickle", "olive", "pear", "emerald", "fern", "seaweed", "mint", "lime", "sage", "jade", "moss", "matcha", "broccoli", "sprout", "bamboo", "salad", "clover", "pea", "chlorophile", "chlorophobe"];
 
 const PAGE_LENGTH = 50; 
 
@@ -46,8 +46,7 @@ wss.on("connection", (ws) => {
         user = JSON.parse(existingUser);
         clients.set(ws, user);
       } else {
-        const existingIds = getUserList().map(obj => obj.id);
-        user = createUser(existingIds, defaultUsernames);
+        user = createUser(defaultUsernames);
         clients.set(ws, user);
       }
 
@@ -66,6 +65,7 @@ wss.on("connection", (ws) => {
       const { data: row, error } = await supabase
           .from("messages")
           .insert([{
+            sender_uuid: user.uuid,
             sender_id: user.id,
             sender: user.username,
             content: data.text,
